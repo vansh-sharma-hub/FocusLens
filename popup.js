@@ -1,17 +1,21 @@
-
 let topicInput = document.getElementById("topic");
+let hoursInput = document.getElementById("hours");
 let status = document.getElementById("status");
 
-// Load the saved topic when the popup opens
-chrome.storage.local.get("topic", (data) => {
+// Load both saved settings when the popup opens
+chrome.storage.local.get(["topic", "hours"], (data) => {
   if (data.topic) {
     topicInput.value = data.topic;
+  }
+  if (data.hours) {
+    hoursInput.value = data.hours;
   }
 });
 
 document.getElementById("save").addEventListener("click", () => {
   let topic = topicInput.value;
-  chrome.storage.local.set({ topic: topic }, () => {
-    status.textContent = "Saved: " + topic;
+  let hours = Number(hoursInput.value);
+  chrome.storage.local.set({ topic: topic, hours: hours }, () => {
+    status.textContent = "Saved: " + topic + " for " + hours + " hour(s)";
   });
 });
