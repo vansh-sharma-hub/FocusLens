@@ -15,7 +15,8 @@ chrome.storage.local.get(["topic", "hours"], (data) => {
 document.getElementById("save").addEventListener("click", () => {
   let topic = topicInput.value;
   let hours = Number(hoursInput.value);
-  chrome.storage.local.set({ topic: topic, hours: hours }, () => {
+  let startedAt = Date.now();
+  chrome.storage.local.set({ topic: topic, hours: hours, startedAt: startedAt }, () => {
     status.textContent = "Saved: " + topic + " for " + hours + " hour(s)";
   });
 });
