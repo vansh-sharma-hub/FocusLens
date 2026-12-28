@@ -8,7 +8,6 @@ Focus Lens is a Chrome extension that helps you stay on one topic. Pick a topic 
 - **Session timer:** Set hours, minutes, and seconds, and watch the countdown in the popup.
 - **Recent sessions:** Your last five topic-and-time combinations appear as one-click picks.
 - **Stop anytime:** End a session early with the Stop button.
-
 ## How to install (no coding needed)
 
 1. Download this repository. Click the green **Code** button on GitHub, then **Download ZIP**, and unzip it.
@@ -16,7 +15,16 @@ Focus Lens is a Chrome extension that helps you stay on one topic. Pick a topic 
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the unzipped `focuslens` folder.
 5. Pin the Focus Lens icon from the puzzle-piece menu in the toolbar.
+## Screenshots
+![Extension page]('/Users/vansh/Documents/screenshots/Screenshot 2026-12-28 at 9.16.50 PM.png')
 
+![Before Focus lens]('/Users/vansh/Documents/screenshots/Screenshot 2026-12-28 at 9.19.47 PM.png')
+
+![Popup with timer](/Users/vansh/Documents/screenshots/Screenshot 2026-12-28 at 9.20.43 PM.png)
+
+![After Focus lens]('/Users/vansh/Documents/screenshots/Screenshot 2026-12-28 at 9.21.28 PM.png')
+
+![YouTube filtered by topic](screenshots/youtube-)
 ## How to use
 
 1. Click the Focus Lens icon.
