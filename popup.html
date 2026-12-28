@@ -1,11 +1,160 @@
 <!DOCTYPE html>
 <html>
-  <body>
-    <h3>FocusLens</h3>
-    <input type="text" id="topic" placeholder="e.g. DSA">
-    <input type="number" id="hours" min="1" value="1">
-    <button id="save">Save</button>
-    <p id="status"></p>
-    <script src="popup.js"></script>
-  </body>
-</html>s
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 18px 20px 20px;
+      background: #1c1c1e;
+      color: #e5e5e7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #8e8e93;
+      margin-bottom: 12px;
+    }
+    .topic {
+      width: 100%;
+      box-sizing: border-box;
+      background: #2c2c2e;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #e5e5e7;
+      font-size: 14px;
+      outline: none;
+    }
+    .topic::placeholder { color: #636366; }
+
+    .clock {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin-top: 18px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .field label {
+      font-size: 12px;
+      color: #8e8e93;
+      margin-bottom: 2px;
+    }
+    .field input {
+      width: 84px;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+      color: #e5e5e7;
+      font-size: 52px;
+      font-weight: 200;
+      font-variant-numeric: tabular-nums;
+      padding: 0;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .field input::-webkit-inner-spin-button,
+    .field input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .field input:focus {
+      background: #b87a3e;
+      color: #f5e6d3;
+    }
+    .colon {
+      font-size: 44px;
+      font-weight: 200;
+      margin-top: 20px;
+      padding: 0 2px;
+    }
+
+    .start {
+      display: block;
+      margin: 18px auto 0;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: none;
+      background: #30d158;
+      color: white;
+      font-size: 17px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .start:hover { filter: brightness(1.08); }
+    .start.stop { background: #ff453a; }
+
+    .status {
+      text-align: center;
+      font-size: 12px;
+      color: #8e8e93;
+      min-height: 14px;
+      margin-top: 8px;
+    }
+
+    .recent-title {
+      font-size: 11px;
+      color: #8e8e93;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 18px 0 6px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #2c2c2e;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .row:hover { background: #3a3a3c; }
+    .row .time {
+      color: #8e8e93;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="title">Focus Lens</div>
+
+  <input class="topic" id="topic" type="text" placeholder="What do you want to focus on?">
+
+  <div class="clock">
+    <div class="field">
+      <label>hr</label>
+      <input type="number" id="hr" min="0" max="23" value="1">
+    </div>
+    <div class="colon">:</div>
+    <div class="field">
+      <label>min</label>
+      <input type="number" id="min" min="0" max="59" value="0">
+    </div>
+    <div class="colon">:</div>
+    <div class="field">
+      <label>sec</label>
+      <input type="number" id="sec" min="0" max="59" value="0">
+    </div>
+  </div>
+
+  <button class="start" id="startBtn">Start</button>
+  <div class="status" id="status"></div>
+
+  <div class="recent-title" id="recentTitle">Recent</div>
+  <div id="recent"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
