@@ -1,19 +1,22 @@
 // Hide every video title that doesn't contain the topic word
-function hideOffTopicVideos(topic) {
+// Hide videos whose titles don't contain the topic, or restore them
+function filterVideos(topic, focusOn) {
   let titles = document.querySelectorAll("a.ytLockupMetadataViewModelTitle");
   let keyword = topic.toLowerCase();
 
   for (let title of titles) {
     let text = title.textContent.toLowerCase();
-    if (!text.includes(keyword)) {
-      // Hide the whole video card if we can find it, otherwise just the title
-      let card = title.closest("ytd-rich-item-renderer") || title;
+    let card = title.closest("ytd-rich-item-renderer") || title;
+
+    if (focusOn && !text.includes(keyword)) {
       card.style.display = "none";
+    } else {
+      card.style.display = "";
     }
   }
 }
 
-// Read the saved session and filter only if it's still active
+// Read the saved session and decide whether focus is active
 function applyFocus() {
   chrome.storage.local.get(["topic", "hours", "startedAt"], (data) => {
     if (!data.topic || !data.startedAt) {
@@ -21,12 +24,11 @@ function applyFocus() {
     }
 
     let endsAt = data.startedAt + data.hours * 60 * 60 * 1000;
-    if (Date.now() < endsAt) {
-      hideOffTopicVideos(data.topic);
-    }
+    let focusOn = Date.now() < endsAt;
+    filterVideos(data.topic, focusOn);
   });
 }
 
-// Run now, then again every 2 seconds, because YouTube loads new videos as you scroll
+// Run now, then every 2 seconds
 applyFocus();
 setInterval(applyFocus, 2000);
