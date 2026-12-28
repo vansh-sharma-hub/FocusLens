@@ -16,15 +16,15 @@ Focus Lens is a Chrome extension that helps you stay on one topic. Pick a topic 
 4. Click **Load unpacked** and select the unzipped `focuslens` folder.
 5. Pin the Focus Lens icon from the puzzle-piece menu in the toolbar.
 ## Screenshots
-![Extension page]('/Users/vansh/Documents/screenshots/Screenshot 2026-12-28 at 9.16.50 PM.png')
+<img width="439" height="298" alt="Screenshot 2026-12-28 at 9 16 50 PM" src="https://github.com/user-attachments/assets/8a49ce49-3fc5-43b2-ad9e-845ad62af790" />
 
-![Before Focus lens]('/Users/vansh/Documents/screenshots/Screenshot 2026-12-28 at 9.19.47 PM.png')
+<img width="384" height="318" alt="Screenshot 2026-12-28 at 9 20 43 PM" src="https://github.com/user-attachments/assets/02c63c48-6491-47f6-9a72-04dcc021def3" />
 
-![Popup with timer](/Users/vansh/Documents/screenshots/Screenshot 2026-12-28 at 9.20.43 PM.png)
+img width="1211" height="882" alt="Screenshot 2026-12-28 at 9 19 47 PM" src="https://github.com/user-attachments/assets/42493634-a7fd-430b-929b-d858cfe55731" />
 
-![After Focus lens]('/Users/vansh/Documents/screenshots/Screenshot 2026-12-28 at 9.21.28 PM.png')
 
-![YouTube filtered by topic](screenshots/youtube-)
+<img width="1229" height="811" alt="Screenshot 2026-12-28 at 9 21 28 PM" src="https://github.com/user-attachments/assets/6e62ecf0-012a-4c57-b3d2-5442e5953f04" />
+
 ## How to use
 
 1. Click the Focus Lens icon.
